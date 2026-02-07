@@ -73,7 +73,7 @@
                                 <td>
                                     <small class="text-muted">
                                         <span class="fw-bold text-dark"><?= $car['the_he'] ?></span><br>
-                                        <span class="smaller">(<?= $car['nam_bat_dau'] ?> - <?= $car['nam_ket_thuc'] ?: 'Present' ?>)</span>
+                                        <span class="smaller">(<?= $car['from_year'] ?> - <?= $car['to_year'] ?: 'Present' ?>)</span>
                                     </small>
                                 </td>
 

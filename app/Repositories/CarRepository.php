@@ -28,8 +28,14 @@ class CarRepository {
     }
 
     public function getAllCars() {
-        $query = "SELECT c.*, cm.name AS ten_dong_xe, cm.generation AS the_he FROM cars c 
-                  JOIN carmodels cm ON c.model_id = cm.id ORDER BY c.id DESC";
+        $query = "SELECT c.*, 
+                 cm.name AS ten_dong_xe, 
+                 cm.generation AS the_he, 
+                 cm.from_year, 
+                 cm.to_year 
+          FROM cars c 
+          JOIN carmodels cm ON c.model_id = cm.id 
+          ORDER BY c.id DESC";
         return Car::rawQuery($query);
     }
 
