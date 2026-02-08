@@ -2,6 +2,7 @@
 namespace App\Models;
 
 class CarModel extends BaseModel {
-    protected static $table = 'carmodel';
+    protected static $table = 'carmodels';
+
 }
 ?>

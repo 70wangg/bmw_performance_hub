@@ -2,10 +2,10 @@
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
--- Máy chủ: 127.0.0.1
--- Thời gian đã tạo: Th2 07, 2026 lúc 10:34 AM
--- Phiên bản máy phục vụ: 10.4.32-MariaDB
--- Phiên bản PHP: 8.0.30
+-- Host: 127.0.0.1
+-- Generation Time: Feb 08, 2026 at 09:15 AM
+-- Server version: 10.4.32-MariaDB
+-- PHP Version: 8.0.30
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -18,13 +18,13 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Cơ sở dữ liệu: `bmw_performance_hub`
+-- Database: `bmw_performance_hub`
 --
 
 -- --------------------------------------------------------
 
 --
--- Cấu trúc bảng cho bảng `articleimages`
+-- Table structure for table `articleimages`
 --
 
 CREATE TABLE `articleimages` (
@@ -34,10 +34,18 @@ CREATE TABLE `articleimages` (
   `type` enum('before','after','detail') DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `articleimages`
+--
+
+INSERT INTO `articleimages` (`id`, `article_id`, `image_url`, `type`) VALUES
+(1, 1, 'img/g20_before.jpg', 'before'),
+(2, 1, 'img/g20_after.jpg', 'after');
+
 -- --------------------------------------------------------
 
 --
--- Cấu trúc bảng cho bảng `articles`
+-- Table structure for table `articles`
 --
 
 CREATE TABLE `articles` (
@@ -48,10 +56,20 @@ CREATE TABLE `articles` (
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `articles`
+--
+
+INSERT INTO `articles` (`id`, `car_id`, `title`, `content`, `created_at`) VALUES
+(1, 1, 'Trải nghiệm BMW 330i G20 sau khi lên phuộc KW V3', 'Cảm giác lái chắc chắn hơn hẳn so với phuộc zin...', '2026-02-07 09:35:43'),
+(2, 1, 'Trải nghiệm BMW 330i G20 sau khi lên phuộc KW V3', 'Cảm giác lái chắc chắn hơn hẳn so với phuộc zin...', '2026-02-07 09:39:33'),
+(3, 6, 'Review M4 G82 sau khi Remap Stage 1', 'Cảm giác lái cực bốc, công suất tăng thêm 80hp...', '2026-02-07 09:41:21'),
+(4, 7, 'Âm thanh từ pô Fi Exhaust trên M8 Competition', 'Tiếng nổ uy lực, phấn khích mỗi khi đạp lút ga...', '2026-02-07 09:41:21');
+
 -- --------------------------------------------------------
 
 --
--- Cấu trúc bảng cho bảng `brands`
+-- Table structure for table `brands`
 --
 
 CREATE TABLE `brands` (
@@ -60,7 +78,7 @@ CREATE TABLE `brands` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Đang đổ dữ liệu cho bảng `brands`
+-- Dumping data for table `brands`
 --
 
 INSERT INTO `brands` (`id`, `name`) VALUES
@@ -69,7 +87,7 @@ INSERT INTO `brands` (`id`, `name`) VALUES
 -- --------------------------------------------------------
 
 --
--- Cấu trúc bảng cho bảng `carmodels`
+-- Table structure for table `carmodels`
 --
 
 CREATE TABLE `carmodels` (
@@ -82,7 +100,7 @@ CREATE TABLE `carmodels` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Đang đổ dữ liệu cho bảng `carmodels`
+-- Dumping data for table `carmodels`
 --
 
 INSERT INTO `carmodels` (`id`, `brand_id`, `name`, `generation`, `from_year`, `to_year`) VALUES
@@ -91,17 +109,31 @@ INSERT INTO `carmodels` (`id`, `brand_id`, `name`, `generation`, `from_year`, `t
 (3, 1, '3 Series', 'F30', 2011, 2019),
 (4, 1, '3 Series', 'G20', 2018, NULL),
 (5, 1, '5 Series', 'E60', 2003, 2010),
-(6, 1, 'X5', 'E70', 2006, 2013);
+(6, 1, 'X5', 'E70', 2006, 2013),
+(7, 1, '2 Series', 'F22', 2014, 2021),
+(8, 1, '2 Series', 'G42', 2021, NULL),
+(9, 1, '4 Series', 'F32', 2013, 2020),
+(10, 1, '4 Series', 'G22', 2020, NULL),
+(11, 1, '5 Series', 'F10', 2010, 2017),
+(12, 1, '5 Series', 'G30', 2017, 2023),
+(13, 1, '7 Series', 'G11', 2015, 2022),
+(14, 1, '8 Series', 'G15', 2018, NULL),
+(15, 1, 'X3', 'G01', 2017, NULL),
+(16, 1, 'X4', 'G02', 2018, NULL),
+(17, 1, 'X6', 'G06', 2019, NULL),
+(18, 1, 'X7', 'G07', 2019, NULL),
+(19, 1, 'Z4', 'G29', 2018, NULL);
 
 -- --------------------------------------------------------
 
 --
--- Cấu trúc bảng cho bảng `cars`
+-- Table structure for table `cars`
 --
 
 CREATE TABLE `cars` (
   `id` int(11) NOT NULL,
   `model_id` int(11) DEFAULT NULL,
+  `version_id` int(11) DEFAULT NULL,
   `car_name` varchar(255) DEFAULT NULL,
   `owner_name` varchar(255) DEFAULT NULL,
   `license_plate` varchar(50) DEFAULT NULL,
@@ -112,10 +144,26 @@ CREATE TABLE `cars` (
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `cars`
+--
+
+INSERT INTO `cars` (`id`, `model_id`, `version_id`, `car_name`, `owner_name`, `license_plate`, `color`, `description`, `image`, `created_at`, `updated_at`) VALUES
+(1, 4, NULL, 'BMW 330i G20 Blue', 'Nguyễn Văn A', '15A-123.45', 'Portimao Blue', 'Xe mới lấy từ showroom, muốn độ nhẹ nội công', NULL, '2026-02-07 09:35:34', '2026-02-07 09:35:34'),
+(2, 2, NULL, 'BMW 335i E90 Silver', 'Trần Văn B', '30F-999.99', 'Titanium Silver', 'Dòng xe huyền thoại N54, cần bảo dưỡng và lên Stage 2', NULL, '2026-02-07 09:35:34', '2026-02-07 09:35:34'),
+(3, 4, NULL, 'BMW 330i G20 Blue', 'Nguyễn Văn A', '15A-123.45', 'Portimao Blue', 'Xe mới lấy từ showroom, muốn độ nhẹ nội công', NULL, '2026-02-07 09:39:33', '2026-02-07 09:39:33'),
+(4, 2, NULL, 'BMW 335i E90 Silver', 'Trần Văn B', '30F-999.99', 'Titanium Silver', 'Dòng xe huyền thoại N54, cần bảo dưỡng Stage 2', NULL, '2026-02-07 09:39:33', '2026-02-07 09:39:33'),
+(5, 3, NULL, 'BMW 328i F30 Black', 'Lê Văn C', '51G-888.88', 'Black Sapphire', 'Cần bảo dưỡng định kỳ và thay mâm', NULL, '2026-02-07 09:39:33', '2026-02-07 09:39:33'),
+(6, 10, NULL, 'BMW M4 G82 Isle of Man Green', 'Hoàng Nam', '30H-111.22', 'Green', 'Dự án độ full Carbon', NULL, '2026-02-07 09:41:21', '2026-02-07 09:41:21'),
+(7, 13, NULL, 'BMW M8 Gran Coupe', 'Minh Nhựa', '51L-888.88', 'Frozen Blue', 'Siêu sedan, đã lên pô Fi', 'image/69883b0790084_1327819.png', '2026-02-07 09:41:21', '2026-02-08 01:28:07'),
+(8, 19, NULL, 'BMW Z4 Roadster', 'Tuấn Anh', '29A-444.55', 'San Francisco Red', 'Xe đi cafe cuối tuần', NULL, '2026-02-07 09:41:21', '2026-02-07 09:41:21'),
+(9, 13, NULL, NULL, 'Trung', 'fwe9hgw', 'White', 'remap 3 ', 'image/698842f47ac4b_1327819.png', '2026-02-08 02:01:56', '2026-02-08 08:01:56'),
+(10, 1, NULL, '3', 'ejyuk', 'htxrjyct', 'hxjcvk', 'jycuvkbjlnk', 'image/698845e9aed00_1108287.jpg', '2026-02-08 02:14:33', '2026-02-08 02:14:46');
+
 -- --------------------------------------------------------
 
 --
--- Cấu trúc bảng cho bảng `car_versions`
+-- Table structure for table `car_versions`
 --
 
 CREATE TABLE `car_versions` (
@@ -125,7 +173,7 @@ CREATE TABLE `car_versions` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Đang đổ dữ liệu cho bảng `car_versions`
+-- Dumping data for table `car_versions`
 --
 
 INSERT INTO `car_versions` (`id`, `model_id`, `version_name`) VALUES
@@ -143,12 +191,30 @@ INSERT INTO `car_versions` (`id`, `model_id`, `version_name`) VALUES
 (12, 5, '530i'),
 (13, 5, 'M5 V10'),
 (14, 6, 'xDrive35i'),
-(15, 6, 'X5 M');
+(15, 6, 'X5 M'),
+(16, 4, 'M340i xDrive'),
+(17, 3, '335i Sport Line'),
+(18, 5, '550i V8'),
+(19, 6, 'xDrive50i'),
+(20, 7, 'M2 Competition (F87)'),
+(21, 8, 'M240i xDrive'),
+(22, 9, '428i Sport Line'),
+(23, 9, 'M4 (F82)'),
+(24, 10, 'M4 Competition (G82)'),
+(25, 11, 'M5 (F10)'),
+(26, 12, '530i M Sport'),
+(27, 12, 'M5 CS'),
+(28, 13, '740Li Pure Excellence'),
+(29, 14, 'M8 Competition Gran Coupe'),
+(30, 15, 'X3 M Competition'),
+(31, 17, 'X6 M60i'),
+(32, 18, 'X7 xDrive40i M Sport'),
+(33, 19, 'Z4 M40i');
 
 -- --------------------------------------------------------
 
 --
--- Cấu trúc bảng cho bảng `comments`
+-- Table structure for table `comments`
 --
 
 CREATE TABLE `comments` (
@@ -159,10 +225,19 @@ CREATE TABLE `comments` (
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `comments`
+--
+
+INSERT INTO `comments` (`id`, `article_id`, `user_id`, `content`, `created_at`) VALUES
+(1, 1, 2, 'Bộ này đi phố có bị cứng quá không bác?', '2026-02-07 09:35:43'),
+(2, 1, 1, 'Màu xanh này ngoài đời đẹp thực sự!', '2026-02-07 09:41:21'),
+(3, 2, 2, 'Bộ pô này giá bao nhiêu vậy chủ thớt?', '2026-02-07 09:41:21');
+
 -- --------------------------------------------------------
 
 --
--- Cấu trúc bảng cho bảng `fitmentnotes`
+-- Table structure for table `fitmentnotes`
 --
 
 CREATE TABLE `fitmentnotes` (
@@ -174,7 +249,7 @@ CREATE TABLE `fitmentnotes` (
 -- --------------------------------------------------------
 
 --
--- Cấu trúc bảng cho bảng `garages`
+-- Table structure for table `garages`
 --
 
 CREATE TABLE `garages` (
@@ -184,10 +259,20 @@ CREATE TABLE `garages` (
   `phone` varchar(20) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `garages`
+--
+
+INSERT INTO `garages` (`id`, `name`, `address`, `phone`) VALUES
+(1, 'Bimmer Workshop', '123 Lê Lợi, Hải Phòng', '0901234567'),
+(2, 'Performance Hub HN', '456 Mỹ Đình, Hà Nội', '0907654321'),
+(3, 'Bimmer Workshop', '123 Lê Lợi, Hải Phòng', '0901234567'),
+(4, 'Performance Hub HN', '456 Mỹ Đình, Hà Nội', '0907654321');
+
 -- --------------------------------------------------------
 
 --
--- Cấu trúc bảng cho bảng `logs`
+-- Table structure for table `logs`
 --
 
 CREATE TABLE `logs` (
@@ -197,10 +282,20 @@ CREATE TABLE `logs` (
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `logs`
+--
+
+INSERT INTO `logs` (`id`, `user_id`, `action`, `created_at`) VALUES
+(1, 1, 'Thêm mới phụ tùng Akrapovic', '2026-02-07 09:35:43'),
+(2, 2, 'Đăng ký tài khoản thành công', '2026-02-07 09:35:43'),
+(3, 1, 'Cập nhật trạng thái đơn hàng', '2026-02-07 09:39:33'),
+(4, 2, 'Gửi bình luận mới', '2026-02-07 09:39:33');
+
 -- --------------------------------------------------------
 
 --
--- Cấu trúc bảng cho bảng `modificationcategories`
+-- Table structure for table `modificationcategories`
 --
 
 CREATE TABLE `modificationcategories` (
@@ -210,18 +305,26 @@ CREATE TABLE `modificationcategories` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Đang đổ dữ liệu cho bảng `modificationcategories`
+-- Dumping data for table `modificationcategories`
 --
 
 INSERT INTO `modificationcategories` (`id`, `name`, `description`) VALUES
 (1, 'Suspension', NULL),
 (2, 'Wheels', NULL),
-(3, 'Exhaust', NULL);
+(3, 'Exhaust', NULL),
+(4, 'Interior', 'Nâng cấp nội thất và da'),
+(5, 'Engine tuning', 'Remap ECU và nâng cấp công suất'),
+(6, 'Interior', 'Nâng cấp nội thất và da'),
+(7, 'Engine Tuning', 'Remap ECU và nâng cấp công suất'),
+(8, 'Brake System', 'Nâng cấp heo dầu, đĩa phanh hiệu năng cao'),
+(9, 'Bodykit', 'Nâng cấp ngoại hình, cản trước sau, đuôi gió'),
+(10, 'Lighting', 'Độ đèn Laser, đèn hậu OLED'),
+(11, 'Software', 'Unlock tính năng ẩn, Remap ECU');
 
 -- --------------------------------------------------------
 
 --
--- Cấu trúc bảng cho bảng `modifications`
+-- Table structure for table `modifications`
 --
 
 CREATE TABLE `modifications` (
@@ -235,10 +338,18 @@ CREATE TABLE `modifications` (
   `installed_at` date DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `modifications`
+--
+
+INSERT INTO `modifications` (`id`, `car_id`, `garage_id`, `category_id`, `title`, `description`, `cost`, `installed_at`) VALUES
+(1, 1, 1, 1, 'Hạ gầm KW V3', 'Lắp bộ phuộc giúp xe ổn định hơn khi vào cua', 55000000.00, '2026-02-06'),
+(2, 1, 1, 1, 'Hạ gầm KW V3', 'Lắp bộ phuộc giúp xe ổn định hơn khi vào cua', 55000000.00, '2026-02-06');
+
 -- --------------------------------------------------------
 
 --
--- Cấu trúc bảng cho bảng `orders`
+-- Table structure for table `orders`
 --
 
 CREATE TABLE `orders` (
@@ -250,10 +361,19 @@ CREATE TABLE `orders` (
   `order_date` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `orders`
+--
+
+INSERT INTO `orders` (`id`, `car_id`, `customer_name`, `total_amount`, `status`, `order_date`) VALUES
+(1, 1, 'Nguyễn Văn A', 55000000.00, 'paid', '2026-02-07 09:35:43'),
+(2, 1, 'Nguyễn Văn A', 55000000.00, 'paid', '2026-02-07 09:39:33'),
+(3, 3, 'Lê Văn C', 85000000.00, 'pending', '2026-02-07 09:39:33');
+
 -- --------------------------------------------------------
 
 --
--- Cấu trúc bảng cho bảng `order_items`
+-- Table structure for table `order_items`
 --
 
 CREATE TABLE `order_items` (
@@ -264,10 +384,17 @@ CREATE TABLE `order_items` (
   `price_at_time` decimal(15,2) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `order_items`
+--
+
+INSERT INTO `order_items` (`id`, `order_id`, `part_id`, `quantity`, `price_at_time`) VALUES
+(1, 1, 1, 1, 55000000.00);
+
 -- --------------------------------------------------------
 
 --
--- Cấu trúc bảng cho bảng `partcompatibility`
+-- Table structure for table `partcompatibility`
 --
 
 CREATE TABLE `partcompatibility` (
@@ -276,10 +403,18 @@ CREATE TABLE `partcompatibility` (
   `model_id` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `partcompatibility`
+--
+
+INSERT INTO `partcompatibility` (`id`, `part_id`, `model_id`) VALUES
+(1, 1, 3),
+(2, 1, 4);
+
 -- --------------------------------------------------------
 
 --
--- Cấu trúc bảng cho bảng `parts`
+-- Table structure for table `parts`
 --
 
 CREATE TABLE `parts` (
@@ -291,10 +426,27 @@ CREATE TABLE `parts` (
   `stock` int(11) DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `parts`
+--
+
+INSERT INTO `parts` (`id`, `category_id`, `name`, `brand`, `price`, `stock`) VALUES
+(1, 1, 'KW V3 Coilovers', 'KW Automotive', 55000000.00, 5),
+(2, 2, 'Vossen HF-5 Wheels', 'Vossen', 85000000.00, 4),
+(3, 3, 'Akrapovic Evolution Line', 'Akrapovic', 120000000.00, 2),
+(4, 1, 'KW V3 Coilovers', 'KW Automotive', 55000000.00, 5),
+(5, 2, 'Vossen HF-5 Wheels', 'Vossen', 85000000.00, 4),
+(6, 3, 'Akrapovic Evolution Line', 'Akrapovic', 120000000.00, 2),
+(7, 9, 'M-Performance Carbon Diffuser', 'BMW M', 35000000.00, 5),
+(8, 11, 'Bootmod3 License Stage 1/2', 'ProTuningFreaks', 15000000.00, 100),
+(9, 3, 'Fi Exhaust Full System', 'Frequency Intelligent', 95000000.00, 2),
+(10, 2, 'HRE P101 Forged Wheels', 'HRE Performance', 220000000.00, 1),
+(11, 10, 'LCI Tail Lights (OLED style)', 'Aftermarket', 18000000.00, 10);
+
 -- --------------------------------------------------------
 
 --
--- Cấu trúc bảng cho bảng `partspecs`
+-- Table structure for table `partspecs`
 --
 
 CREATE TABLE `partspecs` (
@@ -304,10 +456,19 @@ CREATE TABLE `partspecs` (
   `spec_value` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `partspecs`
+--
+
+INSERT INTO `partspecs` (`id`, `part_id`, `spec_name`, `spec_value`) VALUES
+(1, 1, 'Adjustment', '16 clicks of rebound'),
+(2, 2, 'Size', '19-inch'),
+(3, 3, 'Material', 'Titanium');
+
 -- --------------------------------------------------------
 
 --
--- Cấu trúc bảng cho bảng `users`
+-- Table structure for table `users`
 --
 
 CREATE TABLE `users` (
@@ -319,278 +480,290 @@ CREATE TABLE `users` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Chỉ mục cho các bảng đã đổ
+-- Dumping data for table `users`
+--
+
+INSERT INTO `users` (`id`, `username`, `password`, `email`, `role`) VALUES
+(1, 'admin_wang', 'e10adc3949ba59abbe56e057f20f883e', 'admin@bmwperformance.vn', 'admin'),
+(2, 'user_demo', 'e10adc3949ba59abbe56e057f20f883e', 'demo@gmail.com', 'user'),
+(3, 'admin_wang', 'e10adc3949ba59abbe56e057f20f883e', 'admin@bmwperformance.vn', 'admin'),
+(4, 'user_demo', 'e10adc3949ba59abbe56e057f20f883e', 'demo@gmail.com', 'user');
+
+--
+-- Indexes for dumped tables
 --
 
 --
--- Chỉ mục cho bảng `articleimages`
+-- Indexes for table `articleimages`
 --
 ALTER TABLE `articleimages`
   ADD PRIMARY KEY (`id`),
   ADD KEY `articleimages_ibfk_1` (`article_id`);
 
 --
--- Chỉ mục cho bảng `articles`
+-- Indexes for table `articles`
 --
 ALTER TABLE `articles`
   ADD PRIMARY KEY (`id`),
   ADD KEY `articles_ibfk_1` (`car_id`);
 
 --
--- Chỉ mục cho bảng `brands`
+-- Indexes for table `brands`
 --
 ALTER TABLE `brands`
   ADD PRIMARY KEY (`id`);
 
 --
--- Chỉ mục cho bảng `carmodels`
+-- Indexes for table `carmodels`
 --
 ALTER TABLE `carmodels`
   ADD PRIMARY KEY (`id`),
   ADD KEY `carmodels_ibfk_1` (`brand_id`);
 
 --
--- Chỉ mục cho bảng `cars`
+-- Indexes for table `cars`
 --
 ALTER TABLE `cars`
   ADD PRIMARY KEY (`id`),
-  ADD KEY `cars_ibfk_1` (`model_id`);
+  ADD KEY `cars_ibfk_1` (`model_id`),
+  ADD KEY `cars_ibfk_2` (`version_id`);
 
 --
--- Chỉ mục cho bảng `car_versions`
+-- Indexes for table `car_versions`
 --
 ALTER TABLE `car_versions`
   ADD PRIMARY KEY (`id`),
   ADD KEY `car_versions_ibfk_1` (`model_id`);
 
 --
--- Chỉ mục cho bảng `comments`
+-- Indexes for table `comments`
 --
 ALTER TABLE `comments`
   ADD PRIMARY KEY (`id`);
 
 --
--- Chỉ mục cho bảng `fitmentnotes`
+-- Indexes for table `fitmentnotes`
 --
 ALTER TABLE `fitmentnotes`
   ADD PRIMARY KEY (`id`);
 
 --
--- Chỉ mục cho bảng `garages`
+-- Indexes for table `garages`
 --
 ALTER TABLE `garages`
   ADD PRIMARY KEY (`id`);
 
 --
--- Chỉ mục cho bảng `logs`
+-- Indexes for table `logs`
 --
 ALTER TABLE `logs`
   ADD PRIMARY KEY (`id`);
 
 --
--- Chỉ mục cho bảng `modificationcategories`
+-- Indexes for table `modificationcategories`
 --
 ALTER TABLE `modificationcategories`
   ADD PRIMARY KEY (`id`);
 
 --
--- Chỉ mục cho bảng `modifications`
+-- Indexes for table `modifications`
 --
 ALTER TABLE `modifications`
   ADD PRIMARY KEY (`id`);
 
 --
--- Chỉ mục cho bảng `orders`
+-- Indexes for table `orders`
 --
 ALTER TABLE `orders`
   ADD PRIMARY KEY (`id`),
   ADD KEY `orders_ibfk_1` (`car_id`);
 
 --
--- Chỉ mục cho bảng `order_items`
+-- Indexes for table `order_items`
 --
 ALTER TABLE `order_items`
   ADD PRIMARY KEY (`id`);
 
 --
--- Chỉ mục cho bảng `partcompatibility`
+-- Indexes for table `partcompatibility`
 --
 ALTER TABLE `partcompatibility`
   ADD PRIMARY KEY (`id`);
 
 --
--- Chỉ mục cho bảng `parts`
+-- Indexes for table `parts`
 --
 ALTER TABLE `parts`
   ADD PRIMARY KEY (`id`),
   ADD KEY `parts_ibfk_1` (`category_id`);
 
 --
--- Chỉ mục cho bảng `partspecs`
+-- Indexes for table `partspecs`
 --
 ALTER TABLE `partspecs`
   ADD PRIMARY KEY (`id`);
 
 --
--- Chỉ mục cho bảng `users`
+-- Indexes for table `users`
 --
 ALTER TABLE `users`
   ADD PRIMARY KEY (`id`);
 
 --
--- AUTO_INCREMENT cho các bảng đã đổ
+-- AUTO_INCREMENT for dumped tables
 --
 
 --
--- AUTO_INCREMENT cho bảng `articleimages`
+-- AUTO_INCREMENT for table `articleimages`
 --
 ALTER TABLE `articleimages`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
--- AUTO_INCREMENT cho bảng `articles`
+-- AUTO_INCREMENT for table `articles`
 --
 ALTER TABLE `articles`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
--- AUTO_INCREMENT cho bảng `brands`
+-- AUTO_INCREMENT for table `brands`
 --
 ALTER TABLE `brands`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
--- AUTO_INCREMENT cho bảng `carmodels`
+-- AUTO_INCREMENT for table `carmodels`
 --
 ALTER TABLE `carmodels`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
 
 --
--- AUTO_INCREMENT cho bảng `cars`
+-- AUTO_INCREMENT for table `cars`
 --
 ALTER TABLE `cars`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
--- AUTO_INCREMENT cho bảng `car_versions`
+-- AUTO_INCREMENT for table `car_versions`
 --
 ALTER TABLE `car_versions`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=34;
 
 --
--- AUTO_INCREMENT cho bảng `comments`
+-- AUTO_INCREMENT for table `comments`
 --
 ALTER TABLE `comments`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
--- AUTO_INCREMENT cho bảng `fitmentnotes`
+-- AUTO_INCREMENT for table `fitmentnotes`
 --
 ALTER TABLE `fitmentnotes`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT cho bảng `garages`
+-- AUTO_INCREMENT for table `garages`
 --
 ALTER TABLE `garages`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
--- AUTO_INCREMENT cho bảng `logs`
+-- AUTO_INCREMENT for table `logs`
 --
 ALTER TABLE `logs`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
--- AUTO_INCREMENT cho bảng `modificationcategories`
+-- AUTO_INCREMENT for table `modificationcategories`
 --
 ALTER TABLE `modificationcategories`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+
+--
+-- AUTO_INCREMENT for table `modifications`
+--
+ALTER TABLE `modifications`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT for table `orders`
+--
+ALTER TABLE `orders`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
--- AUTO_INCREMENT cho bảng `modifications`
---
-ALTER TABLE `modifications`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
-
---
--- AUTO_INCREMENT cho bảng `orders`
---
-ALTER TABLE `orders`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
-
---
--- AUTO_INCREMENT cho bảng `order_items`
+-- AUTO_INCREMENT for table `order_items`
 --
 ALTER TABLE `order_items`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
--- AUTO_INCREMENT cho bảng `partcompatibility`
+-- AUTO_INCREMENT for table `partcompatibility`
 --
 ALTER TABLE `partcompatibility`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
--- AUTO_INCREMENT cho bảng `parts`
+-- AUTO_INCREMENT for table `parts`
 --
 ALTER TABLE `parts`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
--- AUTO_INCREMENT cho bảng `partspecs`
+-- AUTO_INCREMENT for table `partspecs`
 --
 ALTER TABLE `partspecs`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
--- AUTO_INCREMENT cho bảng `users`
+-- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
--- Các ràng buộc cho các bảng đã đổ
+-- Constraints for dumped tables
 --
 
 --
--- Các ràng buộc cho bảng `articleimages`
+-- Constraints for table `articleimages`
 --
 ALTER TABLE `articleimages`
   ADD CONSTRAINT `articleimages_ibfk_1` FOREIGN KEY (`article_id`) REFERENCES `articles` (`id`);
 
 --
--- Các ràng buộc cho bảng `articles`
+-- Constraints for table `articles`
 --
 ALTER TABLE `articles`
   ADD CONSTRAINT `articles_ibfk_1` FOREIGN KEY (`car_id`) REFERENCES `cars` (`id`);
 
 --
--- Các ràng buộc cho bảng `carmodels`
+-- Constraints for table `carmodels`
 --
 ALTER TABLE `carmodels`
   ADD CONSTRAINT `carmodels_ibfk_1` FOREIGN KEY (`brand_id`) REFERENCES `brands` (`id`);
 
 --
--- Các ràng buộc cho bảng `cars`
+-- Constraints for table `cars`
 --
 ALTER TABLE `cars`
-  ADD CONSTRAINT `cars_ibfk_1` FOREIGN KEY (`model_id`) REFERENCES `carmodels` (`id`);
+  ADD CONSTRAINT `cars_ibfk_1` FOREIGN KEY (`model_id`) REFERENCES `carmodels` (`id`),
+  ADD CONSTRAINT `cars_ibfk_2` FOREIGN KEY (`version_id`) REFERENCES `car_versions` (`id`);
 
 --
--- Các ràng buộc cho bảng `car_versions`
+-- Constraints for table `car_versions`
 --
 ALTER TABLE `car_versions`
   ADD CONSTRAINT `car_versions_ibfk_1` FOREIGN KEY (`model_id`) REFERENCES `carmodels` (`id`);
 
 --
--- Các ràng buộc cho bảng `orders`
+-- Constraints for table `orders`
 --
 ALTER TABLE `orders`
   ADD CONSTRAINT `orders_ibfk_1` FOREIGN KEY (`car_id`) REFERENCES `cars` (`id`);
 
 --
--- Các ràng buộc cho bảng `parts`
+-- Constraints for table `parts`
 --
 ALTER TABLE `parts`
   ADD CONSTRAINT `parts_ibfk_1` FOREIGN KEY (`category_id`) REFERENCES `modificationcategories` (`id`);

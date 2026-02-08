@@ -13,7 +13,7 @@ $router->map('GET', '/admin/cars/edit/[i:id]', ['App\Controllers\admin\CarContro
 $router->map('POST', '/admin/cars/update/[i:id]', ['App\Controllers\admin\CarController', 'update']);
 $router->map('GET', '/admin/cars/delete/[i:id]', ['App\Controllers\admin\CarController', 'destroy']);
 $router->map('GET', '/admin/cars/show/[i:id]', ['App\Controllers\admin\CarController', 'show']);
-$router->map('GET', '/admin/cars/get-versions/[i:id]', ['App\Controllers\admin\CarController', 'getVersions']);
+$router->map('GET', '/api/get-all-danhmuc/[i:id]', ['App\Controllers\admin\CarController', 'getAll']);
 
 $match = $router->match();
 

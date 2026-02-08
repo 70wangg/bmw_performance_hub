@@ -1,4 +1,5 @@
 <?php require_once('layouts/header.php'); ?>
+
 <div class="container mt-4">
     <div class="row justify-content-center">
         <div class="col-md-8">
@@ -16,36 +17,43 @@
                         <div class="row">
                             <div class="col-md-12 mb-3">
                                 <label class="form-label fw-bold">Base Model Series</label>
-                                <select name="model_id" id="model_id" class="form-select" required>
+                                <select onchange="showSanPham(this)" name="model_id" id="model_id" class="form-select"
+                                    required>
                                     <option value="" selected disabled>-- Select Series --</option>
-                                    <?php foreach($danhSachModel as $dongXe): ?>
-                                        <option value="<?= $dongXe['id'] ?>">
-                                            <?= $dongXe['ten_dong_xe'] ?> (<?= $dongXe['the_he'] ?>)
-                                        </option>
-                                    <?php endforeach; ?>
+                                    <?php if (!empty($danhSachModel)): ?>
+                                        <?php foreach ($danhSachModel as $dongXe): ?>
+                                            <option value="<?= $dongXe['id'] ?>">
+                                                <?= $dongXe['name'] ?> (<?= $dongXe['generation'] ?>)
+                                            </option>
+                                        <?php endforeach; ?>
+                                    <?php endif; ?>
                                 </select>
                             </div>
 
                             <div class="col-md-12 mb-3">
                                 <label class="form-label fw-bold text-primary">Specific Version (Trim/Engine)</label>
                                 <select name="version_id" id="car_version_select" class="form-select" required>
-                                    <option value="" selected disabled>-- Select base model first --</option>
+                                    <option value="">-- Please select a model first --</option>
                                 </select>
+                                <small class="text-muted">Select base model above to load available versions.</small>
                             </div>
 
                             <div class="col-md-6 mb-3">
                                 <label class="form-label fw-bold">Owner Name</label>
-                                <input type="text" name="owner_name" class="form-control" required>
+                                <input type="text" name="owner_name" class="form-control" placeholder="Enter owner name"
+                                    required>
                             </div>
 
                             <div class="col-md-6 mb-3">
                                 <label class="form-label fw-bold">License Plate</label>
-                                <input type="text" name="license_plate" class="form-control" required>
+                                <input type="text" name="license_plate" class="form-control"
+                                    placeholder="e.g. 30A-123.45" required>
                             </div>
 
                             <div class="col-md-6 mb-3">
                                 <label class="form-label fw-bold">Exterior Color</label>
-                                <input type="text" name="color" class="form-control" required>
+                                <input type="text" name="color" class="form-control" placeholder="e.g. Alpine White"
+                                    required>
                             </div>
 
                             <div class="col-md-6 mb-3">
@@ -55,7 +63,8 @@
 
                             <div class="col-md-12 mb-4">
                                 <label class="form-label fw-bold">Tuning Specs</label>
-                                <textarea name="description" class="form-control" rows="3"></textarea>
+                                <textarea name="description" class="form-control" rows="3"
+                                    placeholder="List modifications (Stage 1, Exhaust, Wheels...)"></textarea>
                             </div>
                         </div>
 
@@ -69,35 +78,54 @@
     </div>
 </div>
 
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
 <script>
-document.getElementById('model_id').addEventListener('change', function() {
-    const modelId = this.value;
-    const versionSelect = document.getElementById('car_version_select');
+    function showSanPham(element) {
+        var modelId = element.value;
+        var $select = $('#car_version_select');
 
-    if (!modelId) {
-        versionSelect.innerHTML = '<option value="">-- Select base model first --</option>';
-        return;
-    }
+        // Nếu không có giá trị (chọn lại dòng mặc định)
+        if (!modelId) {
+            $select.html('<option value="">-- Please select a model first --</option>');
+            return;
+        }
 
-    versionSelect.innerHTML = '<option value="">Loading...</option>';
+        var url = "/api/get-all-danhmuc/" + modelId;
 
-    fetch(`/admin/cars/get-versions/${modelId}`)
-        .then(res => res.json())
-        .then(data => {
-            versionSelect.innerHTML = '<option value="" disabled selected>-- Select Specific Version --</option>';
+        $.ajax({
+            url: url,
+            type: "GET",
+            dataType: 'json',
+            beforeSend: function () {
+                // Hiển thị trạng thái đang tải dữ liệu
+                $select.html('<option value="">Loading versions...</option>');
+            },
+            success: function (result) {
+                $select.empty();
 
-            data.forEach(item => {
-                const option = document.createElement('option');
-                option.value = item.version_name; 
-                option.textContent = item.version_name;
-                versionSelect.appendChild(option);
-            });
-        })
-        .catch(() => {
-            versionSelect.innerHTML = '<option value="">Error loading data</option>';
+                // Kiểm tra nếu API trả về mảng dữ liệu hợp lệ
+                if (result && result.data && result.data.length > 0) {
+                    $select.append('<option value="" selected disabled>-- Select Version --</option>');
+                    $.each(result.data, function (index, item) {
+                        $select.append(
+                            $('<option>', {
+                                value: item.id,
+                                text: item.name // Đảm bảo trường 'name' này khớp với dữ liệu từ getModelList
+                            })
+                        );
+                    });
+                } else {
+                    $select.append('<option value="">No versions found for this model</option>');
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error("AJAX Error: " + status + " - " + error);
+                $select.html('<option value="">Error loading data. Try again.</option>');
+            }
         });
-});
+    }
 </script>
-
 
 <?php require_once('layouts/footer.php'); ?>
